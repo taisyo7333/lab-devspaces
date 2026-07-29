@@ -26,6 +26,15 @@
       "docsUrl": "https://opencode.ai",
       "icon": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/opencode.svg",
       "tags": ["Tech-Preview"]
+    },
+    {
+      "id": "cursor/agent",
+      "name": "Cursor",
+      "publisher": "Anysphere",
+      "description": "Cursor Agent CLI — terminal AI coding agent from Cursor.",
+      "docsUrl": "https://cursor.com/docs/cli/overview",
+      "icon": "https://www.google.com/s2/favicons?domain=cursor.com&sz=128",
+      "tags": ["Custom"]
     }
   ],
   "tools": [
@@ -59,6 +68,16 @@
       "pattern": "init",
       "injectorImage": "quay.io/che-incubator/dashboard-ai/opencode:next",
       "envVarName": "GOOGLE_GENERATIVE_AI_API_KEY"
+    },
+    {
+      "providerId": "cursor/agent",
+      "tag": "next",
+      "name": "Cursor Agent",
+      "url": "https://cursor.com/cli",
+      "binary": "agent",
+      "pattern": "bundle",
+      "injectorImage": "quay.io/rh_ee_dinoue/cursor-agent:next",
+      "envVarName": "CURSOR_API_KEY"
     }
   ],
   "defaultAiProviders": ["anthropic/claude"]
