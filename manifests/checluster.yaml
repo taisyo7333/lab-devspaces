@@ -17,6 +17,10 @@ spec:
               # HIDE the following editors by default
               - name: CHE_HIDE_EDITORS_BY_ID
                 value: 'che-incubator/che-clion-server/latest, che-incubator/che-goland-server/latest, che-incubator/che-idea-server/latest, che-incubator/che-phpstorm-server/latest, che-incubator/che-pycharm-server/latest, che-incubator/che-rider-server/latest, che-incubator/che-rubymine-server/latest, che-incubator/che-webstorm-server/latest, che-incubator/jetbrains-sshd/latest'
+    # Skip built-in airgap samples and getting-started-sample API on the Dashboard
+    devfileRegistry:
+      disableInternalRegistry: true
+      externalDevfileRegistries: []
     metrics:
       enable: true
   containerRegistry: {}
