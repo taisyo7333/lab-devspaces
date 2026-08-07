@@ -9,13 +9,48 @@
 
 ## Instructions
 
+### Configure GitHub OAuth
+
+Credential-free GitHub.com access uses a GitHub OAuth App and a Secret applied from a template + `.env`. Prepare `.env` before running `./install.sh`.
+
+1. Determine the Dev Spaces Dashboard URL (after CheCluster is ready, or from your cluster apps domain, typically `https://devspaces.apps.<cluster-domain>`):
+
+```sh
+oc get checluster/devspaces -n openshift-devspaces -o jsonpath='{.status.cheURL}'
+echo
+```
+
+2. Create a [GitHub OAuth App](https://github.com/settings/applications/new) with:
+   - **Homepage URL**: `https://<openshiftdevspacesfqdn>/`
+   - **Authorization callback URL**: `https://<openshiftdevspacesfqdn>/api/oauth/callback`
+3. Generate a client secret, then copy `.env.example` to `.env` and set:
+
+```sh
+cp .env.example .env
+# Edit .env:
+# GITHUB_OAUTH_CLIENT_ID=<Client ID>
+# GITHUB_OAUTH_CLIENT_SECRET=<Client Secret>
+```
+
+`.env` is gitignored and must not be committed. `install.sh` requires `envsubst` (gettext).
+
+### Install
+
 Install the Red Hat OpenShift Dev Spaces Operator (OLM Subscription in `openshift-devspaces`) and CheCluster:
 
 ```sh
 ./install.sh
 ```
 
-This applies the namespace, OperatorGroup, Subscription (`stable` / Automatic), waits for the Operator CSV, then applies ConfigMaps and CheCluster. OLM also installs the Dev Workspace Operator as a dependency in `openshift-devspaces`. If Dev Workspace Operator is already installed in another namespace, remove or align it first to avoid conflicting installs.
+This applies the namespace, OperatorGroup, Subscription (`stable` / Automatic), waits for the Operator CSV, then applies ConfigMaps, the GitHub OAuth Secret (from `.env` + `manifests/github-oauth-config.yaml.template`), and CheCluster. OLM also installs the Dev Workspace Operator as a dependency in `openshift-devspaces`. If Dev Workspace Operator is already installed in another namespace, remove or align it first to avoid conflicting installs.
+
+Verify the OAuth Secret:
+
+```sh
+oc get secret github-oauth-config -n openshift-devspaces
+```
+
+Then open the Dashboard and authorize GitHub when prompted for repository access.
 
 ### Hide Dashboard Samples
 

@@ -1,6 +1,29 @@
 #! /bin/bash -x
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "${SCRIPT_DIR}"
+
+if [[ ! -f .env ]]; then
+  echo "Missing .env. Copy .env.example to .env and set GITHUB_OAUTH_CLIENT_ID / GITHUB_OAUTH_CLIENT_SECRET." >&2
+  exit 1
+fi
+
+if ! command -v envsubst >/dev/null 2>&1; then
+  echo "envsubst is required (install gettext)." >&2
+  exit 1
+fi
+
+set -a
+# shellcheck disable=SC1091
+source .env
+set +a
+
+if [[ -z "${GITHUB_OAUTH_CLIENT_ID:-}" || -z "${GITHUB_OAUTH_CLIENT_SECRET:-}" ]]; then
+  echo "GITHUB_OAUTH_CLIENT_ID and GITHUB_OAUTH_CLIENT_SECRET must be set in .env." >&2
+  exit 1
+fi
+
 oc apply -f ./manifests/devspaces-operator.yaml
 
 echo "Waiting for Dev Spaces Operator CSV to succeed..."
@@ -22,4 +45,10 @@ done
 
 oc apply -f ./manifests/getting-started-samples.yaml
 oc apply -f ./manifests/ai-tool-registry.yaml
+
+echo "Applying GitHub OAuth Secret from template..."
+envsubst '${GITHUB_OAUTH_CLIENT_ID} ${GITHUB_OAUTH_CLIENT_SECRET}' \
+  < ./manifests/github-oauth-config.yaml.template \
+  | oc apply -f -
+
 oc apply -f ./manifests/checluster.yaml
