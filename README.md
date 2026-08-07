@@ -9,18 +9,13 @@
 
 ## Instructions
 
-1. Create Nemespace
-```sh
-oc apply -f ./manifests/namespace-openshift-devspaces.yaml
-```
-
-2. Install Red Hat OpenShift Dev Spaces Operator
-
-3. Install CheCluster
+Install the Red Hat OpenShift Dev Spaces Operator (OLM Subscription in `openshift-devspaces`) and CheCluster:
 
 ```sh
 ./install.sh
 ```
+
+This applies the namespace, OperatorGroup, Subscription (`stable` / Automatic), waits for the Operator CSV, then applies ConfigMaps and CheCluster. OLM also installs the Dev Workspace Operator as a dependency in `openshift-devspaces`. If Dev Workspace Operator is already installed in another namespace, remove or align it first to avoid conflicting installs.
 
 ### Hide Dashboard Samples
 
