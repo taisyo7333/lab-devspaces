@@ -1,9 +1,7 @@
 #! /bin/bash -x
 set -euo pipefail
 
-oc apply -f ./manifests/namespace-openshift-devspaces.yaml
-oc apply -f ./manifests/operatorgroup-openshift-devspaces.yaml
-oc apply -f ./manifests/subscription-devspaces.yaml
+oc apply -f ./manifests/devspaces-operator.yaml
 
 echo "Waiting for Dev Spaces Operator CSV to succeed..."
 for i in $(seq 1 60); do
