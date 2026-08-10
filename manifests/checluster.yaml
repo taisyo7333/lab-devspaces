@@ -28,7 +28,9 @@ spec:
     startTimeoutSeconds: 300
     secondsOfRunBeforeIdling: -1
     maxNumberOfWorkspacesPerUser: -1
-    disableContainerRunCapabilities: true
+    # https://docs.redhat.com/en/documentation/red_hat_openshift_dev_spaces/3.25/html-single/release_notes_and_known_issues/index#enhancement-crw-8320
+    # Nested containers
+    disableContainerRunCapabilities: false # true -> false
     containerBuildConfiguration:
       openShiftSecurityContextConstraint: container-build
     containerRunConfiguration:
