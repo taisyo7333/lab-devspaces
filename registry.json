@@ -80,5 +80,5 @@
       "envVarName": "CURSOR_API_KEY"
     }
   ],
-  "defaultAiProviders": ["anthropic/claude"]
+  "defaultAiProviders": ["cursor/agent"]
 }

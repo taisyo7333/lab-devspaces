@@ -71,7 +71,7 @@ oc rollout restart deployment/devspaces-dashboard -n openshift-devspaces
 
 ### Configure AI providers (Technology Preview)
 
-Registers **Claude Code**, **Gemini CLI**, **OpenCode**, and **Cursor Agent** via the `ai-tool-registry` ConfigMap. Claude / Gemini / OpenCode use public `quay.io/che-incubator/dashboard-ai/*` images. Cursor uses a custom injector at [quay.io/rh_ee_dinoue/cursor-agent](https://quay.io/repository/rh_ee_dinoue/cursor-agent). Default selection is Claude Code.
+Registers **Claude Code**, **Gemini CLI**, **OpenCode**, and **Cursor Agent** via the `ai-tool-registry` ConfigMap. Claude / Gemini / OpenCode use public `quay.io/che-incubator/dashboard-ai/*` images. Cursor uses a custom injector at [quay.io/rh_ee_dinoue/cursor-agent](https://quay.io/repository/rh_ee_dinoue/cursor-agent). Default selection is Cursor Agent.
 
 | Provider | Binary | API key env | Injector |
 | --- | --- | --- | --- |
