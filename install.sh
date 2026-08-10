@@ -46,9 +46,28 @@ done
 oc apply -f ./manifests/getting-started-samples.yaml
 oc apply -f ./manifests/ai-tool-registry.yaml
 
+# This is for private repository access
 echo "Applying GitHub OAuth Secret from template..."
 envsubst '${GITHUB_OAUTH_CLIENT_ID} ${GITHUB_OAUTH_CLIENT_SECRET}' \
   < ./manifests/github-oauth-config.yaml.template \
   | oc apply -f -
 
 oc apply -f ./manifests/checluster.yaml
+
+echo "Waiting for CheCluster to become Active..."
+for i in $(seq 1 90); do
+  PHASE=$(oc get checluster/devspaces -n openshift-devspaces -o jsonpath='{.status.chePhase}' 2>/dev/null || true)
+  if [[ "${PHASE}" == "Active" ]]; then
+    echo "CheCluster is Active"
+    CHE_URL=$(oc get checluster/devspaces -n openshift-devspaces -o jsonpath='{.status.cheURL}' 2>/dev/null || true)
+    if [[ -n "${CHE_URL}" ]]; then
+      echo "Dashboard URL: ${CHE_URL}"
+    fi
+    break
+  fi
+  if [[ "${i}" -eq 90 ]]; then
+    echo "Timed out waiting for CheCluster to become Active" >&2
+    exit 1
+  fi
+  sleep 10
+done
